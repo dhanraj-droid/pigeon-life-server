@@ -1,0 +1,21 @@
+# Pigeon Life multiplayer server - Render Blueprint (free plan, no card needed).
+# Push the contents of this "server" folder to a public Git repository, then in
+# Render: New > Blueprint > paste the repository URL. Render reads this file.
+services:
+  - type: web
+    name: pigeon-life-server
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ALLOWED_ORIGINS
+        value: https://pigeonlife.surge.sh,http://pigeonlife.surge.sh,http://127.0.0.1:8123,http://127.0.0.1:4173
+      # ADMIN_TOKEN is the secret key for the administrator. Set its value in the
+      # Render dashboard; never put the value in this file or in frontend code.
+      - key: ADMIN_TOKEN
+        sync: false

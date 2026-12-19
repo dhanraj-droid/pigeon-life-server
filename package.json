@@ -1,0 +1,18 @@
+{
+  "name": "pigeon-life-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pigeon Life shared-world multiplayer server (authoritative world clock, weather, players and admin commands)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
