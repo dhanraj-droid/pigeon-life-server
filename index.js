@@ -11,6 +11,7 @@
  */
 
 import http from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { Room } from './room.js';
 import { WorldState } from './world.js';
@@ -148,7 +149,7 @@ export async function createServer(env = process.env) {
 }
 
 /* start only when run directly */
-const isMain = process.argv[1] && import.meta.url === new URL('file:///' + process.argv[1].replace(/\\/g, '/')).href;
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain || process.env.PIGEON_SERVER_AUTOSTART === '1') {
   const port = Number(process.env.PORT || 2560);
   const host = process.env.HOST || '0.0.0.0';
